@@ -1,0 +1,251 @@
+.ws-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 45%, #0d1d33 0%, #070d18 62%, #04070d 100%);
+  color: #e9f4ff;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.ws-intro--exit {
+  opacity: 0;
+  transform: scale(1.03);
+  pointer-events: none;
+}
+
+.ws-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(96, 185, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(96, 185, 255, 0.08) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(circle at center, #000 35%, transparent 90%);
+}
+
+.ws-glow {
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.ws-glow--cyan {
+  top: 15%;
+  left: 22%;
+  background: #17c2ff;
+}
+
+.ws-glow--violet {
+  bottom: 12%;
+  right: 20%;
+  background: #9f5cff;
+}
+
+.ws-nodes {
+  position: absolute;
+  width: 170px;
+  stroke: rgba(130, 195, 255, 0.25);
+  stroke-width: 1.2;
+  fill: rgba(130, 195, 255, 0.45);
+}
+
+.ws-nodes--top {
+  top: 44px;
+  right: 64px;
+}
+
+.ws-stage {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 24px;
+}
+
+.ws-orbit-wrap {
+  position: relative;
+  width: min(92vw, 960px);
+  height: 250px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ws-waves {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ws-wave-path {
+  stroke-dasharray: 1500;
+  stroke-dashoffset: 1500;
+  animation: wsDrawWave 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.ws-wave-path--secondary {
+  animation-delay: 0.2s;
+}
+
+.ws-logo-mark {
+  position: relative;
+  width: 200px;
+  height: 175px;
+  filter: drop-shadow(0 0 22px rgba(96, 212, 255, 0.45));
+}
+
+.ws-logo-stroke {
+  stroke-dasharray: 900;
+  stroke-dashoffset: 900;
+  animation: wsDrawLogo 1.3s ease-out 0.25s forwards;
+}
+
+.ws-orbit-ring {
+  transform-origin: 120px 104px;
+  stroke-dasharray: 420;
+  stroke-dashoffset: 420;
+  animation: wsOrbitIn 1.4s ease-out 0.4s forwards, wsOrbitSpin 9s linear 1.8s infinite;
+}
+
+.ws-title {
+  margin: 10px 0 0;
+  font-size: clamp(2.4rem, 6vw, 4.4rem);
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  background: linear-gradient(180deg, #ffffff 15%, #8fa3bd 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  opacity: 0;
+  transform: translateY(16px);
+  animation: wsFadeUp 0.8s ease 0.75s forwards;
+}
+
+.ws-subtitle {
+  margin: 4px 0 0;
+  font-size: clamp(1rem, 2.5vw, 1.65rem);
+  font-weight: 600;
+  letter-spacing: 0.45em;
+  color: #54e2ff;
+  text-shadow: 0 0 18px rgba(84, 226, 255, 0.45);
+  opacity: 0;
+  transform: translateY(12px);
+  animation: wsFadeUp 0.8s ease 1.05s forwards;
+}
+
+.ws-tagline {
+  margin: 12px 0 0;
+  font-size: clamp(0.72rem, 1.4vw, 0.95rem);
+  letter-spacing: 0.28em;
+  color: rgba(215, 232, 248, 0.78);
+  opacity: 0;
+  animation: wsFadeUp 0.8s ease 1.35s forwards;
+}
+
+.ws-hud {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  padding: 0 24px 18px;
+  background: linear-gradient(to top, rgba(3, 7, 13, 0.88), transparent);
+}
+
+.ws-progress-track {
+  position: relative;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  margin-bottom: 12px;
+}
+
+.ws-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #27c8ff, #b36bff);
+  transition: width 0.08s linear;
+}
+
+.ws-progress-thumb {
+  position: absolute;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 12px #5ce2ff;
+  transform: translate(-50%, -50%);
+}
+
+.ws-hud-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+  color: rgba(226, 238, 250, 0.82);
+}
+
+.ws-skip-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(120, 210, 255, 0.32);
+  color: #e8f5ff;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.ws-skip-btn:hover {
+  background: rgba(84, 226, 255, 0.18);
+  border-color: #54e2ff;
+}
+
+@keyframes wsDrawWave {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes wsDrawLogo {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes wsOrbitIn {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes wsOrbitSpin {
+  from {
+    transform: rotate(-24deg) rotate(0deg);
+  }
+  to {
+    transform: rotate(-24deg) rotate(360deg);
+  }
+}
+
+@keyframes wsFadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
